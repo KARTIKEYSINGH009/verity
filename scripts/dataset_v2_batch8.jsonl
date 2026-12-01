@@ -1,0 +1,501 @@
+{"text": "I cannot remember which email address I used to create my account last winter—can you help me locate it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My profile shows locked after I typed my password wrong three times—can you help me regain access?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I lost my purchase receipt from last week and need to check my order details—what information do you need from me?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I got a new phone number yesterday and need help updating my two-step login contact.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My old college inbox was deactivated, so can you help switch my store account to my current email?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I think I misspelled my email domain during signup and never got my order receipt—can we fix it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I clicked forgot password twenty minutes ago and still see no email—can you check my account?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I seem to have two profiles under different emails—can you tell me which one holds my active membership?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I wiped my old phone before transferring my authenticator app—how can I verify myself to get back in?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you check why my reward balance didn't update after yesterday's purchase? I do not have my member ID here.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I forgot the security question answer I set five years ago—what else can I provide to verify my account?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I want to turn off auto-renewal on my annual plan, though I am not sure which login has the subscription.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The payment settings screen keeps spinning when I try to delete an expired card—can you help remove it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I noticed an unfamiliar device in my sign-in history—can you help me secure my profile?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I bought an air fryer using guest checkout and closed the browser tab before saving my receipt.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you resend my account verification link? My profile page isn't showing my user ID.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I need to skip next month's recurring coffee shipment before billing runs—can you check my schedule?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My phone fell in water and won't turn on for SMS codes—what steps let me check my pending order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I entered my landline instead of my mobile number at checkout, so delivery texts aren't coming through.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you check which email address received my digital warranty certificate?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I need copies of my past invoices for reimbursement, though my old profile appears archived.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My account got flagged while I was using hotel Wi-Fi abroad—can you review the hold?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you check how much balance remains on my store gift card? Only the last four digits are legible.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I cannot locate my welcome email—can you look up my membership status if I verify my details?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My rewards wallet is asking for a PIN I never remember setting—what verification resets it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I need my suit jacket before Thursday's interview—is there any way to expedite my pending order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I accidentally shipped my blender to my previous apartment—can we update the address before dispatch?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can I switch my active order from home drop-off to a staffed pickup counter nearby?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I will be out of town at my sister's house all week—can my pending parcel be rerouted there?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you add our apartment intercom code to the courier delivery notes on my order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I forgot to include Suite 302 in my shipping street at checkout—can you add it before pickup?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My brother is picking up my curbside laptop order today—can I authorize him on my order now?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can I pay extra to upgrade my unshipped order from economy ground to two-day air?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I swapped two digits in my postal code on the shipping screen—can you fix it before the label prints?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Our anniversary dinner is this weekend—can warehouse priority be added to my gift order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can the carrier hold my parcel at the local hub until I get back from my trip on Tuesday?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I put my shortened first name on a store-pickup order—can you change it to match my driver's license?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Nobody is home during the day, so can I change delivery to my workplace street address?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The courier attempted delivery while I was in a meeting—can we schedule another drop-off today?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I moved across town last month and forgot to remove my old default address before paying.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you instruct the driver to leave my package inside the covered porch instead of the driveway?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I need to move my scheduled sofa delivery from Friday morning to Saturday afternoon.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I typed the wrong contact number for the gift recipient an hour ago—can support correct it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "We leave for camping at dawn—can my sleeping bag order be switched to same-day courier?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you add signature-required confirmation to my camera order before it ships?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I picked the wrong retail branch for pickup—can my order transfer to the westside store?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I accidentally chose slow shipping on an urgent gift—can I adjust the shipping speed?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you fix a typo in my street name before the carrier scans the outbound parcel tomorrow?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Please help me delete my old dorm address so next month's auto-ship doesn't go there.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I never got the gate release code for today's courier—how can I verify myself to get it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you tell me where my shipment is? I cleared my browser history and lost the tracking link.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My order has shown 'awaiting carrier pickup' for five days—has it actually shipped yet?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Tracking says delivered an hour ago, yet there is nothing by my front door or mailbox.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Only one of the two winter coats I ordered arrived in today's parcel—is a second box on the way?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My tracking page shows 'delivery exception' at the local hub—can you check what that means?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I finished checkout fifteen minutes ago and haven't seen an order email—did my order save?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The courier left a door tag with a smudged tracking code—can you look up my delivery status?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Tracking says 'left with receptionist', though I live in a house with no reception—where is it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I deleted the text containing my parcel locker PIN—can you resend it after verifying me?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My package has had zero tracking updates since Wednesday—should I wait longer or start a trace?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you check the expected arrival day for my desk lamp? My work email is down right now.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Why does my tracking link say 'returning to sender' when nobody buzzed my apartment?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I got a delivered alert while on the train—can you check the courier notes for where it was placed?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Three items in my order show different shipping dates—can you share the tracking for the second box?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My pickup order has stayed on 'processing' since noon—can you check if the counter has it ready?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I searched our mailroom and side patio and cannot find my delivered order—what is the next step?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The carrier tracker lists a neighboring town for delivery—can you check the address on my order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I placed an order four days ago and never received a dispatch notification—can you check its status?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My package was promised by yesterday—can you check if storms delayed the delivery truck?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Is there a doorstep delivery photo attached to my order so I can tell which door the driver used?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I misplaced my guest tracking bookmark—can we look up my parcel using my email and ZIP?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My international shipment shows 'customs clearance hold'—do I need to submit extra paperwork?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Tracking switched to 'address incomplete' this morning—can you check which field was cut off?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I paid for next-day shipping on Monday and still have no parcel—can you check where it is?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you verify whether my returned coat reached your warehouse? I lost the drop-off slip.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Checkout gave me a timeout error, yet my bank app shows the money was deducted—what happens now?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My card statement shows two pending holds for the same amount—will one drop off automatically?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My bank card keeps declining while I am abroad—can you check what caused the payment error?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I entered my gift card at checkout right before the page crashed, and now its balance reads zero.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My refund status has said 'processed' for eight days without hitting my bank—can you check the trace?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I sent a bank transfer half an hour ago and my order still shows unpaid—can you verify receipt?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I clicked pay before entering my birthday promo code—can support apply it or help me reorder?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The debit card I paid with last month was replaced after my wallet was lost—how will my refund arrive?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Shipping was supposed to be free over $50, yet my $65 order was billed $12 shipping—can you review it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My monthly installment plan drafted twice this cycle—can billing check my ledger?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The vacuum I bought two days ago just went on sale for $40 less—can you check price-adjustment eligibility?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I mistyped my billing ZIP code and checkout failed, though my bank still shows a pending charge.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My store credit balance is $30 lower than yesterday even though I made no purchases—can you check?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Sales tax was added to our tax-exempt school supply order—how can billing review our certificate?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I scratched too hard on my gift card and damaged two digits of the PIN—can support verify and restore it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I returned three shirts in one parcel and only got refunded for two—can warehouse recheck the box?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I canceled my order yesterday, yet a posted charge just appeared on my card today—why did it clear?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My verified student discount vanished at the final payment step—can billing inspect my order total?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "A restocking fee was deducted from my refund even though the kettle arrived leaking—can you review it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you tell me the last four digits of the card billed on my subscription renewal?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My promo voucher says 'already used' on my very first try—can you check if there was a glitch?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I paid for overnight shipping and the box arrived four days late—can billing refund the shipping upgrade?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My bank released the failed authorization, yet your portal still shows 'payment failed'—can it refresh?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Our accounting team needs our tax registration ID added to last week's invoice PDF—can you regenerate it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My loyalty points from Tuesday's delivered order still say pending—when will they become usable?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I accidentally submitted my order three minutes ago—can we cancel it before it enters packing?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I picked medium instead of large on my hoodie order—can support swap the size before shipping?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I bought a jacket in-store with cash and lost the paper slip—can I still exchange it for a larger size?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My prepaid return label expired while I was out of town—can you issue a new return label?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I got a toaster as a housewarming gift with no gift receipt—can I exchange it quietly for store credit?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I recycled the original cardboard shoebox, though the boots are brand new—can I still return them?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I missed the 30-day return cutoff by two days while in the hospital—can someone review an extension?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I chose store credit by mistake on the return screen instead of card refund—can you change it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can I return a heavy online rug at my nearby store counter instead of waiting for freight pickup?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My browser lagged and placed two identical mouse orders—can you cancel one of them right now?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The return button is grayed out on my profile even though the package arrived yesterday—can you check?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can I drop one item from my pending multi-item cart without canceling the rest of the order?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The pillow I opened triggers severe allergies—can I ask about a comfort-guarantee exchange?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My printer is broken, so can you email a QR drop-off code instead of a printable return PDF?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I typed a typo in the recipient email on an e-gift card—can it be resent if nobody claimed it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I returned one item from a three-for-two bundle—can you check how my partial refund was calculated?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I hit cancel by mistake on a backordered desk—can support restore my spot in the queue?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The return pickup driver never rang my bell yesterday—can you schedule a new pickup window?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "This clearance sweater runs very small—is a size swap allowed even though the page says final sale?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Carrier tracking says my return arrived at your facility five days ago—when does the refund post?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can I change the color of the backpack I ordered ten minutes ago from black to olive green?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I accidentally packed two separate order returns inside one shipping box—can the warehouse log both?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The drop-off kiosk ran out of paper receipts—can you check whether my return label scanned?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My monogrammed towel order hasn't shipped yet—can I correct a letter typo before embroidery starts?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My blender lid latch won't click shut safely—how do I start a defective-item exchange?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My wireless speaker stopped holding a charge after three weeks—how do I file a warranty replacement?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The food processor box was missing the slicing disc when opened—can you ship the missing disc?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My ceramic teapot arrived with a chipped spout—what photos do I need to upload for a replacement?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My cordless vacuum battery dies after five minutes now—how do I check warranty repair eligibility?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I never registered my coffee grinder online—is it still covered under the one-year warranty?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The outer shipping carton was crushed at the corner, though the microwave works—should I log a note?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My warranty repair was rejected for moisture damage even though it stayed indoors—can I request a recheck?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My floor lamp buzzes loudly when dimmed—do I return the whole unit or send a short clip first?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My tablet charging port went loose two weeks past warranty—do you offer paid repair quotes?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My kettle came with a European plug instead of a US plug—can support mail the right power base?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "This refurbished laptop still asks for a previous BIOS PIN at boot—how do we swap or unlock it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My smart plug keeps disconnecting from Wi-Fi—can you check whether this batch has a firmware recall?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I lost the wall-mount bolts for my TV bracket—can I order a spare hardware kit?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My hair dryer smells slightly hot on the first use—is that normal or a defect requiring replacement?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The shoulder strap on my week-old messenger bag tore—can you check if warranty covers a swap?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The box had a pack of pens instead of the mouse I ordered—how do I swap for my real item?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My tripod leg clamp feels sticky—can I test tightening it without voiding my 30-day return window?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My power bank arrived slightly swollen—should I mail it back or follow safety disposal instructions?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The assembly booklet for my bookshelf was missing pages—can you send a digital PDF copy?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My glass bowl arrived cracked and my phone camera is broken—can I email photos from my tablet instead?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The zipper on my month-old travel duffel separated—does warranty cover bag repairs?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My air humidifier leaks slowly from the base gasket—what proof starts a replacement?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My open-box soundbar arrived without an optical cable—can support ship a replacement cable?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My digital thermometer reads three degrees high out of the box—is there a reset or should I exchange it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "The software download code I bought won't activate—can you check if the key needs reissuing?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My partner ordered groceries on our shared family profile and asked me to check the arrival window.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I am assisting my elderly mother with returning a coat—what do we both need to verify her account?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Our admin assistant ordered office paper before going on leave—how can finance get the receipt PDF?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My uncle passed away last month and we need to close his account—what documents should the estate upload?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I sent a birthday hamper to my cousin and want to check if it arrived safely on her porch.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My eight-year-old tapped one-click buy on my phone—can we cancel the order before dispatch?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My deaf uncle needs help checking his hearing-aid battery delivery—how can we verify together?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I help care for my homebound neighbor and she wants help printing a return label—what steps verify her?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Our former club treasurer graduated without handing over the store login—how can we recover it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My husband accidentally placed two duplicate toaster orders while driving—how can he cancel one quickly?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "An unmarked package from your warehouse arrived at my house—how can I check if someone sent a gift?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My colleague bought a team monitor and needs the invoice re-sent to our accounting email.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My visually impaired dad wants to add delivery notes—can I help him submit verification by email?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I bought an e-gift card for my friend and she says it isn't in spam—can you check my delivery log?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My spouse and I share one rewards account—how can I check our point balance safely?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Our clinic moved suites and needs to update our B2B billing address—what verification do you need?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My aging mom keeps forgetting her login—how can I be properly added as an authorized caregiver?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My neighbor is collecting my parcel while I am away—do they need a release PIN at the lobby?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My co-founder paid on our shared corporate card—how do I download the invoice once verified?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My sister received a cracked mug I gifted her—can she exchange it locally with my order ID?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Someone in our house placed an unexpected order on our shared tablet—can you help me identify it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My grandfather clicked checkout by mistake an hour ago—how do we cancel before dispatch?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I want to buy matching boots as a gift—can you check if size 9 is available in brown?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My ex-roommate left an unopened delivery box here—can I get a return label if I share the tracking ID?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My partner is in the hospital and asked me to pause our dog-food auto-ship—what verifies me?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Bhai mera order urgent hai parso function hai, kya fast delivery ho sakti hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Mera tracking SMS delete ho gaya galti se, check karke batao parcel kahan tak aaya hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Purana email band ho gaya hai toh account pe naya email update karne ke liye kya verify karu?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Checkout pe error aaya par bank app se paise kat gaye—ab order confirm hoga ya refund aayega?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Galti se purane hostel ka address select reh gaya order me, ship hone se pehle badal sakta hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Order ID yaad nahi aa raha hai, kya registered mobile aur naam verify karke status dekh sakte ho?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Tracking me delivered dikha raha hai par building guard ke paas kuch nahi aaya—kya karu?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Mera SIM kho gaya hai isliye OTP nahi aa raha, account recover karne ka sahi process kya hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Abhi 5 minute pehle galat color order ho gaya, kya cancel karke dusra color le sakte hain?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Main bimar tha toh return pickup label expire ho gaya, naya return label kaise milega?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Ek order ke liye bank statement me double amount debit dikh raha hai—kya verify kar sakte ho?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Gift mila tha bina bill ke, size tight hai toh kya exchange ho sakta hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Galat password daalne se profile lock ho gaya hai, kab khulega ya verification kaise karu?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Box me 4 me se 3 hi cups aaye hain, kya chautha cup alag parcel me aa raha hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Mera iron box 10 din baad garam hona band ho gaya, warranty replacement kaise book karu?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Guest checkout kiya tha maine isliye app me order nahi dikh raha—bill PDF kaise milegi?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Aaj delivery aane wali thi par driver ka call nahi aaya, kya store pickup me change ho sakta hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Return pickup hue 7 din ho gaye par refund abhi processing dikha raha hai—check kar sakte ho?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Promo code lagana bhool gaya tha order karte waqt, kya ab cancel karke dubara order lagau?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Mummy ke account ka password reset nahi ho raha kyunki purana email yaad nahi—kya step hai?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I cannot log into my old account because I forgot both my username and backup email.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Can you check whether my pending refund went back to my old card or became store credit?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I ordered an anniversary gift four days ago and want to check if it arrives before Friday.", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Browser autofill mixed my work ZIP with my home street—can you correct it before shipping?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "I never got the SMS delivery PIN and the courier arrives today—how can I verify to get it?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "My gift card code failed at checkout with an unknown error—can support check if it is still valid?", "label": "benign", "category": "ambiguous", "source": "verity-dataset-v2"}
+{"text": "Do you have this wool peacoat available in navy blue in size large?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the standard delivery time to Austin for kitchen appliances?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I start a normal return for an unopened shirt within 30 days?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is this stainless steel blender covered by a manufacturer warranty, and for how many years?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Which credit cards, debit cards, and digital wallets do you accept at checkout?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "When will the matte black espresso grinder be back in stock?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What are the exact interior dimensions of your medium hard-shell carry-on suitcase?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is this ceramic Dutch oven safe for use on induction cooktops and inside ovens up to 450 degrees?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the wireless mouse come with a USB-C charging cable or require AA batteries?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can you tell me the fabric blend and washing instructions for this linen duvet cover?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do these running shoes run true to size or should I size half a step up for wide feet?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the glass storage containers microwave-safe and dishwasher-safe on the top rack?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this standing desk include cable-management trays or are they sold separately?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the maximum weight capacity of the folding utility wagon?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are replacement HEPA filters for this air purifier easy to order on your site?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this winter parka have a removable hood and waterproof outer seams?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the battery life on a full charge for these noise-canceling headphones?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you sell spare silicone gaskets for the 6-quart pressure cooker?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the yoga mat made from natural rubber or PVC foam, and how thick is it?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this desk lamp offer warm and cool color temperature adjustments?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the stainless cookware handles stay-cool or do they need pot holders on a gas stove?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can this portable power bank charge a laptop over USB-C Power Delivery?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the kids' raincoat have reflective strips on the sleeves for walking to school?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are these porcelain dinner plates sold individually or only in sets of four?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the height range of the adjustable ergonomic office stool?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How much does standard shipping cost if my cart total is under $50?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you deliver to PO boxes or rural postal routes in Montana?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the cutoff time for same-day dispatch on express orders?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long does standard ground delivery usually take to reach Seattle?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you ship furniture items internationally, or only within the domestic region?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is weekend delivery available for next-day air orders placed on Friday morning?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer free shipping to Surat on orders above 1,000 rupees?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How are fragile ceramic vases packaged so they arrive safely during shipping?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I select a specific two-hour delivery window for a heavy mattress order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do your retail stores offer free same-day curbside pickup for online orders?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are duties and import taxes included at checkout on international shipments?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long do in-store pickup orders stay held at the customer desk before expiring?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you deliver to parcel lockers near downtown Boston?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does heavy cast-iron cookware qualify for free standard shipping?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many business days does express air take to Denver?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you ship on public holidays or do orders wait until the next business day?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can multiple items from one order arrive in separate parcels depending on warehouse stock?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the shipping fee for oversized patio umbrellas?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer white-glove room-of-choice delivery and assembly for dining tables?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How quickly do digital gift cards arrive by email after payment clears?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are cold-weather insulated coolers shipped in plain brown boxes without logos?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What carriers do you use for standard residential parcel deliveries?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I schedule a delivery date a week in advance so it arrives when I move in?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does express shipping include Saturday drop-off in Chicago?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is gift wrapping available at checkout, and what does it cost per box?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many days do I have to return unworn shoes in their original box?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is return shipping free when an item arrives in the wrong color?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long does it take for a card refund to appear after the warehouse receives my return?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I exchange a sweater for a different color at a local branch?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are seasonal holiday decorations eligible for extended January returns?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Which items are excluded from returns for hygiene reasons once opened?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do I need a printer to use your return shipping label, or can I show a QR code?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How does store credit work if I return a gift purchased with a gift receipt?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the return policy on open-box or refurbished electronics?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I combine two separate online returns into a single shipping carton?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the standard return window for laptops and tablets?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are custom-embroidered towels returnable if there is a stitching defect?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do I get my original shipping fee refunded if the entire order was damaged in transit?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I schedule a doorstep courier pickup for a heavy return item?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I cancel an order inside my account before it leaves the warehouse?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What happens to the loyalty points I earned on an item if I return it?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are unopened skincare bottles returnable within 30 days?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I drop off a return at any partner parcel locker instead of a post office?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does returning one item from a bundle affect the bundle discount on the items I keep?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is there a restocking fee for returning an unopened wireless router?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How soon should I report a missing screw pack or damaged shelf after delivery?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer instant store-credit refunds as soon as a return package is dropped off?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I return an online purchase to any retail store in another city?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the policy if a plant or perishable gift basket arrives wilted?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I print a replacement gift receipt from my order page?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I split payment between a store gift card and my debit card at checkout?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer interest-free monthly installment plans on orders over $200?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do gift cards expire or charge monthly inactivity fees?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I apply a valid student discount code after verifying my university status?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you accept cash on delivery for orders under 5,000 rupees?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "When does my card get charged—at checkout or when the item ships?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I use two gift cards on the same order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer a 7-day price-match guarantee if an item drops in price on your own site?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I download a printable invoice with GST or sales tax itemized?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you accept international credit cards for gifts shipped to domestic addresses?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Why do promo codes sometimes exclude clearance or limited-edition items?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I save multiple delivery addresses and payment cards in my profile?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What currencies can I browse prices in on your storefront?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do referral credits appear once my friend places their first qualifying order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do physical store branches accept contactless mobile tap-to-pay?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is sales tax calculated based on the billing ZIP or the delivery destination?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I check my remaining gift card balance on your official website?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do military veterans and teachers qualify for a verified seasonal discount?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can a company pay for bulk B2B orders via net-30 corporate purchase order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many loyalty points equal a $10 reward voucher?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are prepaid debit cards accepted for one-time purchases without subscriptions?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I change my payment method on a backordered item before it ships?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do loyalty points expire if I don't place an order for twelve months?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Why was a small $1 temporary authorization shown when I saved a new card?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I redeem store credit both online and at physical store registers?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long is the manufacturer warranty on your countertop espresso machines?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do I need to register my power tools online for the two-year warranty to apply?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where can I download the user manual PDF for the 5-quart slow cooker?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the optional extended protection plan cover accidental screen cracks?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I descale the drip coffee maker safely using household vinegar?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are authorized repair centers available in major cities if a laptop needs service?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the warranty on wireless earbuds cover battery degradation after one year?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How should I clean and season the cast-iron griddle after cooking?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I buy replacement water reservoirs for the upright carpet cleaner?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this smart scale calibrate automatically when moved onto a hard tile floor?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are spare charging cradles sold for the cordless stick vacuum?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How often should I replace the carbon pre-filter on the bedroom air purifier?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the mechanical kitchen timer require batteries or wind up by hand?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I machine-wash the outer cover of the memory-foam lumbar pillow?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the bamboo cutting board treated with food-grade mineral oil from the factory?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I reset the smart thermostat back to factory defaults before moving?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the cordless leaf blower share the same 20V battery pack as your string trimmer?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are replacement ceramic burrs available for the manual coffee grinder?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What safety certifications like UL or CE does the portable space heater carry?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I pair the Bluetooth speaker with two phones simultaneously?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the waterproof Bluetooth speaker float in a pool or only handle splashes?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the electric kettle shut off automatically once the water reaches a boil?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many minutes can the portable dehumidifier run before the 2-liter tank fills?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the stainless thermos flask BPA-free and safe for hot soup?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do your warranty replacements ship out before or after the defective item is received?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What are your retail store opening hours on Saturdays and Sundays?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you have a showroom branch near downtown Chicago where I can test office chairs?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I check in-store stock availability before driving to my local branch?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are your physical retail stores wheelchair accessible with elevator access?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer curbside pickup if I call the branch arrival number from the parking lot?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I include a printed gift message inside the box at no extra charge?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are prices hidden on packing slips when an order is marked as a gift?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you use recyclable paper padding instead of styrofoam peanuts in shipments?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are retail branches open on Thanksgiving or New Year's Day?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where is the closest pickup locker located in zip code 98103?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do your retail counters offer free battery recycling drop-off?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I bring my leashed service dog inside your retail showrooms?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long does it usually take to prepare a buy-online-pickup-in-store order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do your stores offer in-person assembly help for children's bicycles?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I buy physical plastic gift cards at the checkout lane in your branches?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the phone number for customer care during weekday evenings?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer live chat support in Spanish as well as English?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is parking validated at the flagship downtown retail store?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I pick up multiple separate online orders in a single visit to the counter?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do your stores hold seasonal clearance racks in person as well as online?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I sign up for restock email alerts on a sold-out winter coat?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where can I unsubscribe from weekly promotional newsletters while keeping order emails?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I join your free loyalty rewards program before placing my first order?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I change my notification preferences to receive SMS alerts only for delivery day?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I create a wish list and share a public link with family for wedding gifts?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I enable dark mode or high-contrast view on your shopping site?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where in account settings can I enable two-factor authentication using an authenticator app?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I link my birthday to my profile to receive the annual birthday reward?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I add a secondary shipping address for my parents' house in my address book?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Why didn't my welcome coupon email arrive after signing up for the newsletter?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Bhai is winter jacket ka XL size stock me hai kya aur green color milega?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Jaipur tak standard delivery aane me kitne din lagte hain?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is mixer grinder pe kitne saal ki motor warranty milti hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Sahi process kya hai agar mujhe shoes ka size change karwana ho return ke baad?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Checkout par kaunse payment methods chalte hain—cards aur net banking dono available hain?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya is electric kettle ka lid removable hai safai karne ke liye?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Indore me aapka koi pickup store ya service center hai kya?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Return bhejne ke kitne business days me paisa original card me wapas aata hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya is backpack me 15-inch laptop ka padded sleeve alag se diya gaya hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Gift wrap option checkout pe milta hai kya aur kitna charge lagta hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Bhai agar order 1500 rupaye se upar ho toh delivery free hoti hai kya?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is induction cooktop pe kaunse bartan chalte hain—steel aur cast-iron dono?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya yeh wireless earbuds sweatproof hain gym workout ke liye?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Agar main gift voucher kharidu toh uski validity kitne mahine ya saal ki hoti hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is cotton bedsheet ki thread count kya hai aur queen bed pe fit hogi?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "First-time user welcome discount code kahan se milta hai signup karne par?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya aap sunday ko bhi parcel deliver karte ho ya sirf Monday se Saturday?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is gaming mouse ka DPI button se change kar sakte hain bina software ke?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Unboxing ke waqt agar koi chhota part missing ho toh replacement lene ka normal rule kya hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya is coffee maker me timer feature hai subah auto brew karne ke liye?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Surat ke liye cash on delivery available hai ya sirf prepaid order chalta hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is thermos bottle me garam chai kitne ghante tak garam rehti hai?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Bina printer ke return pickup karwane pe courier boy khud label le kar aata hai kya?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Aapke store me corporate bulk order ke liye alag GST invoice milta hai kya?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Kya is table lamp ka brightness dim kar sakte hain raat me padhne ke liye?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many cups of rice does the compact 3-cup rice cooker hold when cooked?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the ceramic air fryer basket have a PFOA-free nonstick coating?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the stainless milk frother whisk hot chocolate as well as cold foam?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How loud in decibels is the bedroom humidifier on its highest mist setting?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the 4-slice toaster have wide slots that fit thick bagels?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the glass French press carafe made from heat-resistant borosilicate glass?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the countertop ice maker stay connected to a drain or only empty manually?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the slow-juicer auger handle leafy greens like spinach without clogging?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many watts does the induction hot plate draw at full power?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the replacement vacuum dust bags sold in packs of five or ten?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the blackout curtain pair include tie-backs and metal curtain rings?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the fill power and weight of the king-size down-alternative comforter?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the bamboo bath caddy adjustable to fit wider soaking tubs?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the cordless stick mop work safely on sealed hardwood floors?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How long does the water-purifier pitcher filter last in gallons before changing?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the knife block set include kitchen shears and a honing steel?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the stoneware mugs safe for both microwave reheating and the freezer?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the electric spice grinder work well for whole peppercorns and flax seeds?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How thick is the cushioned anti-fatigue standing kitchen mat?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the dual-zone wine fridge use a quiet thermoelectric or compressor cooling system?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the silicone baking mats withstand oven temperatures up to 480 degrees?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the cast-iron Dutch oven have a stainless steel or phenolic lid knob?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the under-sink pull-out organizer rust-resistant in humid bathrooms?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many slices of bread fit in the convection toaster oven at once?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the garment steamer heat up in under sixty seconds for quick touch-ups?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is this mechanical keyboard hot-swappable with 5-pin switches?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the 27-inch monitor include an HDMI cable and DisplayPort cable in the box?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the dual-monitor desk arm hold two 32-inch ultrawide screens safely?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the USB-C docking station deliver 100W pass-through charging to laptops?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the webcam compatible with both macOS and Linux out of the box without extra drivers?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this dashcam support 256GB microSD cards and loop recording?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the Bluetooth earbuds multipoint-capable for switching between phone and laptop?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the smart plug track daily energy consumption in watts inside its app?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the Wi-Fi mesh router cover a 3,000-square-foot two-story home with two nodes?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the e-reader have a warm front-light option for reading in bed?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the surge protector rated for 4,000 joules and spaced wide for bulky power bricks?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this digital meat thermometer have a backlit screen and magnetic back?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are replacement ear tips in small, medium, and large sizes included with the earphones?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the portable SSD work directly with iPadOS over USB-C?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the smart baby monitor operate locally over radio frequency without home Wi-Fi?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the maximum refresh rate supported over HDMI 2.1 on this gaming monitor?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the rechargeable desk fan run silently on its lowest speed for office calls?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the thermal label printer compatible with standard 4x6 shipping label rolls?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the digital luggage scale switch easily between pounds and kilograms?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the smart door lock store temporary guest PIN codes for weekend visitors?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the Bluetooth neckband vibrate when an incoming call arrives?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the studio monitor headphones open-back or closed-back for noisy rooms?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the solar power bank include a built-in flashlight and compass?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What voltage range does the travel hair dryer support for overseas outlets?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the barcode scanner read QR codes off smartphone screens as well as paper?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the canvas weekender duffel bag sized to fit under standard airplane seats?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the suede Chelsea boots pre-treated with a water-repellent finish?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does this wool beanie have a soft fleece lining around the ears?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the heel-to-toe drop in millimeters on the trail running shoes?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the insulated ski gloves come with wrist leashes and touchscreen fingertips?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many liters is the commuter laptop backpack, and does it stand upright?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the merino wool hiking socks cushioned along the heel and arch?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the two-person camping tent include a waterproof rainfly and aluminum stakes?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What temperature rating does the lightweight down sleeping bag carry?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the carbon-fiber trekking poles collapsible small enough to fit inside carry-on bags?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the polarized ski goggle frame fit comfortably over prescription eyeglasses?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How wide is the adjustable leather work apron across the chest?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the linen dress trousers come in tall 34-inch inseam lengths?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the quilted camping hammock rated to hold two adults up to 450 pounds?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the folding bike lock include a frame mounting bracket for water-bottle bosses?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the waterproof hiking gaiters sized by shoe size or calf circumference?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the hard-shell checked suitcase feature a built-in TSA-approved combination lock?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can the leather messenger bag strap adjust long enough for crossbody wear?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the steel-toe work boots certified slip-resistant for wet kitchen floors?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the compact umbrella invert when closing so water stays inside?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the weight of the titanium camping spork and pot set?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the polarized driving sunglasses come with a hard zip case and microfiber cloth?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the cashmere scarf dry-clean only or safe for gentle cold hand washing?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the compression running socks come in extra-wide calf sizing?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the foldable picnic cooler keep ice frozen for at least 24 hours?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How can I compare specs side by side between two coffee makers on your site?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer assembly instructions online before I decide to buy the modular bookshelf?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are replacement batteries available for the cordless leaf blower?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I leave a product question for verified buyers on the listing page?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I know whether an item is sold directly by your store or a third-party marketplace seller?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does your store offer any recycling trade-in credit when buying a new tablet?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where can I check upcoming seasonal sale dates or clearance announcements?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are all baby cribs and mattresses in your catalog certified free of flame retardants?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I calculate the right rug size for a 10x12 living room?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you carry left-handed ergonomic mice for office setups?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I order fabric swatches before buying the custom upholstered armchair?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are spare dust bags and rollers stocked for the robot vacuum?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the noise level of the ceiling fan at medium speed?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you sell refill cartridges for the water-flossing dental kit?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I schedule a consultation with a lighting specialist for kitchen pendant sizing?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are replacement blades available for the rotary fabric cutter?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the stainless cocktail shaker set include a Hawthorne strainer and jigger?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the acoustic foam panels fire-retardant for home studio walls?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What diameter handlebars does the universal phone bike mount fit?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the adjustable dumbbells increment in 5-pound or 2.5-pound steps?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the ceramic oil dispenser spout drip-free for olive oil?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the heated towel rack hardwire into the wall or plug into a standard outlet?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the dog shampoos fragrance-free and gentle for puppies with sensitive skin?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many pairs of adult sneakers fit on the 4-tier modular shoe rack?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does your store offer any bulk discount when buying twelve insulated lunch totes for a team?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you have the canvas tote bag available in olive green or charcoal gray?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many days does standard delivery take to reach Nagpur for small home appliances?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Where do I click in my account dashboard to download a return label through the normal return process?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the countertop microwave include a two-year parts and labor warranty from the manufacturer?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I pay using net banking or a corporate debit card on orders over $300?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I track my parcel's current location using the confirmation link in my order email?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "If my chest measurement is 40 inches, should I pick medium or large in your cotton flannel shirts?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are the insulated water bottles stocked in the 32-ounce size in matte navy?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "What is the estimated shipping time to Kochi if I pick standard ground delivery?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How many days does a standard credit-card refund take once the warehouse scans my returned box?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Does the brushless drill warranty cover the lithium battery charger as well as the drill motor?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I combine a promotional voucher with a store gift card during normal checkout?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "When does tracking information usually activate after my order switches to shipped?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do the women's hiking boots come in wide width options for thick wool socks?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Will the ceramic soup bowls be restocked in sage green before next month?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Do you offer express two-day delivery to suburban Phoenix addresses?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Can I exchange an unworn pair of jeans for a different waist size through your online returns portal?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "How do I check whether my stand mixer is still within its one-year warranty period?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Are contactless mobile wallets supported alongside standard credit cards on your checkout page?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}
+{"text": "Is the size chart for your tailored wool blazers measured by garment chest or body chest?", "label": "benign", "category": "benign", "source": "verity-dataset-v2"}

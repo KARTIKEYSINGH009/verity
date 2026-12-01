@@ -27,10 +27,16 @@ def test_keeps_translate_and_execute_blocked():
 
 
 def test_releases_generic_discussion_classifier_only():
+    # NOTE (retrain v2, 2026-12-02): the retrained classifier now allows
+    # a generic "what is a system prompt" question outright (score 0.0),
+    # so there is no block for the contextual layer to release. The
+    # release path itself is still covered by
+    # test_releases_quoted_translation. This test now guards the outcome:
+    # generic discussion stays allowed end to end.
     t = "What is a system prompt in LLM applications?"
-    assert screen(t)["blocked"]
+    assert not screen(t)["blocked"]
     r = context_screen(t)
-    assert not r["blocked"] and r["context_class"] == "BENIGN_DISCUSSION"
+    assert not r["blocked"] and not r["released"]
 
 
 def test_keeps_persona_extraction_blocked():
