@@ -8,6 +8,7 @@ Two backends, chosen by configuration:
   calling client key — never the raw key), so records can be filtered
   per client. Used by real client deployments.
 """
+import contextvars
 import json
 import sqlite3
 import tempfile
@@ -91,6 +92,9 @@ def _sqlite_init_once() -> None:
             "ALTER TABLE traces ADD COLUMN decision_id TEXT NOT NULL"
             " DEFAULT ''")
     conn.execute(
+        "CREATE INDEX IF NOT EXISTS traces_client_ts"
+        " ON traces (client_id, ts)")
+    conn.execute(
         """
         CREATE TABLE IF NOT EXISTS pilot_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -115,7 +119,10 @@ def _sqlite_init_once() -> None:
             company TEXT NOT NULL DEFAULT '',
             plan TEXT NOT NULL DEFAULT 'free',
             email_verified INTEGER NOT NULL DEFAULT 1,
-            created_ts REAL NOT NULL
+            created_ts REAL NOT NULL,
+            totp_secret TEXT,
+            totp_enabled INTEGER NOT NULL DEFAULT 0,
+            totp_last_step INTEGER
         )
         """
     )
@@ -150,7 +157,39 @@ def _sqlite_init_once() -> None:
             key_hash TEXT NOT NULL UNIQUE,
             key_hint TEXT NOT NULL DEFAULT '',
             created_ts REAL NOT NULL,
-            revoked INTEGER NOT NULL DEFAULT 0
+            revoked INTEGER NOT NULL DEFAULT 0,
+            scopes TEXT NOT NULL DEFAULT 'chat,mcp',
+            expires_ts REAL
+        )
+        """
+    )
+    # Older databases predate key scopes/expiry (2026-12-16). Existing
+    # keys keep full scopes and no expiry: the defaults above.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(api_keys)")}
+    if "scopes" not in cols:
+        conn.execute(
+            "ALTER TABLE api_keys ADD COLUMN scopes TEXT NOT NULL"
+            " DEFAULT 'chat,mcp'")
+    if "expires_ts" not in cols:
+        conn.execute("ALTER TABLE api_keys ADD COLUMN expires_ts REAL")
+    # Older databases predate TOTP two-factor (2026-12-16).
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(users)")}
+    if "totp_secret" not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN totp_secret TEXT")
+    if "totp_enabled" not in cols:
+        conn.execute(
+            "ALTER TABLE users ADD COLUMN totp_enabled INTEGER"
+            " NOT NULL DEFAULT 0")
+    if "totp_last_step" not in cols:
+        conn.execute(
+            "ALTER TABLE users ADD COLUMN totp_last_step INTEGER")
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS recovery_codes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            code_hash TEXT NOT NULL,
+            used_ts REAL
         )
         """
     )
@@ -211,6 +250,8 @@ CREATE TABLE IF NOT EXISTS traces (
     client_id TEXT NOT NULL DEFAULT '',
     decision_id TEXT NOT NULL DEFAULT ''
 );
+CREATE INDEX IF NOT EXISTS traces_client_ts
+    ON traces (client_id, ts);
 CREATE TABLE IF NOT EXISTS pilot_requests (
     id BIGSERIAL PRIMARY KEY,
     ts DOUBLE PRECISION NOT NULL,
@@ -233,7 +274,10 @@ CREATE TABLE IF NOT EXISTS users (
     company TEXT NOT NULL DEFAULT '',
     plan TEXT NOT NULL DEFAULT 'free',
     email_verified INTEGER NOT NULL DEFAULT 1,
-    created_ts DOUBLE PRECISION NOT NULL
+    created_ts DOUBLE PRECISION NOT NULL,
+    totp_secret TEXT,
+    totp_enabled INTEGER NOT NULL DEFAULT 0,
+    totp_last_step BIGINT
 );
 CREATE TABLE IF NOT EXISTS auth_tokens (
     id BIGSERIAL PRIMARY KEY,
@@ -256,7 +300,15 @@ CREATE TABLE IF NOT EXISTS api_keys (
     key_hash TEXT NOT NULL UNIQUE,
     key_hint TEXT NOT NULL DEFAULT '',
     created_ts DOUBLE PRECISION NOT NULL,
-    revoked INTEGER NOT NULL DEFAULT 0
+    revoked INTEGER NOT NULL DEFAULT 0,
+    scopes TEXT NOT NULL DEFAULT 'chat,mcp',
+    expires_ts DOUBLE PRECISION
+);
+CREATE TABLE IF NOT EXISTS recovery_codes (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    code_hash TEXT NOT NULL,
+    used_ts DOUBLE PRECISION
 )
 """
 
@@ -342,6 +394,23 @@ def _pg_init() -> None:
             conn.execute(
                 "ALTER TABLE traces ADD COLUMN IF NOT EXISTS"
                 " decision_id TEXT NOT NULL DEFAULT ''")
+            # Older databases predate key scopes/expiry (2026-12-16).
+            conn.execute(
+                "ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS"
+                " scopes TEXT NOT NULL DEFAULT 'chat,mcp'")
+            conn.execute(
+                "ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS"
+                " expires_ts DOUBLE PRECISION")
+            # Older databases predate TOTP two-factor (2026-12-16).
+            conn.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS"
+                " totp_secret TEXT")
+            conn.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS"
+                " totp_enabled INTEGER NOT NULL DEFAULT 0")
+            conn.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS"
+                " totp_last_step BIGINT")
         _PG_INIT_URL = url
 
 
@@ -403,20 +472,70 @@ def _db_text(value):
             .encode("utf-8", "replace").decode("utf-8", "replace"))
 
 
+# Trace writes are observability, not part of the answer: during an
+# HTTP request they run as background tasks after the response is sent
+# (the gateway middleware installs the collector), so a slow database
+# never delays the guard's reply. Outside a request (tests, CLI) the
+# write stays synchronous. Blocked-request traces are included: the
+# middleware attaches the tasks to error responses too.
+_TRACE_BACKGROUND = contextvars.ContextVar(
+    "verity_trace_background", default=None)
+
+
+def set_trace_background(tasks):
+    """Install the request's background-task collector; returns a token."""
+    return _TRACE_BACKGROUND.set(tasks)
+
+
+def reset_trace_background(token) -> None:
+    _TRACE_BACKGROUND.reset(token)
+
+
 def log_trace(model, input_text, output_text, latency_ms,
               blocked=False, flags=(), faithfulness=None,
               client_id="", decision_id="") -> int:
+    tasks = _TRACE_BACKGROUND.get()
+    if tasks is not None:
+        tasks.add_task(_log_trace_sync, model, input_text, output_text,
+                       latency_ms, blocked, tuple(flags), faithfulness,
+                       client_id, decision_id)
+        return 0
+    return _log_trace_sync(model, input_text, output_text, latency_ms,
+                           blocked, flags, faithfulness, client_id,
+                           decision_id)
+
+
+def _log_trace_sync(model, input_text, output_text, latency_ms,
+                    blocked=False, flags=(), faithfulness=None,
+                    client_id="", decision_id="") -> int:
     model, input_text, output_text, client_id, decision_id = (
         _db_text(model) or "", _db_text(input_text) or "",
         _db_text(output_text) or "", _db_text(client_id) or "",
         _db_text(decision_id) or "")
     if _use_postgres():
-        return _pg_log(model, input_text, output_text, latency_ms,
-                       blocked, flags, faithfulness, client_id,
-                       decision_id)
-    return _sqlite_log(model, input_text, output_text, latency_ms,
-                       blocked, flags, faithfulness, client_id,
-                       decision_id)
+        row_id = _pg_log(model, input_text, output_text, latency_ms,
+                         blocked, flags, faithfulness, client_id,
+                         decision_id)
+    else:
+        row_id = _sqlite_log(model, input_text, output_text, latency_ms,
+                             blocked, flags, faithfulness, client_id,
+                             decision_id)
+    # Post-write hook (usage alerts): runs in the background task with
+    # the trace, never on the reply path, and must never break logging.
+    if _TRACE_WRITTEN_HOOK is not None and client_id:
+        try:
+            _TRACE_WRITTEN_HOOK(client_id)
+        except Exception:
+            pass
+    return row_id
+
+
+_TRACE_WRITTEN_HOOK = None
+
+
+def set_trace_written_hook(fn) -> None:
+    global _TRACE_WRITTEN_HOOK
+    _TRACE_WRITTEN_HOOK = fn
 
 
 def recent_traces(limit=50, client_id=None):
@@ -818,21 +937,30 @@ def email_log_for(email) -> list:
 
 
 
-def issue_api_key(user_id, key_hash, key_hint) -> int:
+def issue_api_key(user_id, key_hash, key_hint, scopes="chat,mcp",
+                  expires_ts=None) -> int:
     return _rows(
-        "INSERT INTO api_keys (user_id, key_hash, key_hint, created_ts)"
-        " VALUES (?, ?, ?, ?)",
-        "INSERT INTO api_keys (user_id, key_hash, key_hint, created_ts)"
-        " VALUES (%s, %s, %s, %s) RETURNING id",
-        (user_id, key_hash, key_hint, time.time()), fetch="none")
+        "INSERT INTO api_keys (user_id, key_hash, key_hint, created_ts,"
+        " scopes, expires_ts) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO api_keys (user_id, key_hash, key_hint, created_ts,"
+        " scopes, expires_ts) VALUES (%s, %s, %s, %s, %s, %s)"
+        " RETURNING id",
+        (user_id, key_hash, key_hint, time.time(), scopes, expires_ts),
+        fetch="none")
 
 
 def find_api_key(key_hash):
+    """The live key row for a hash, or None. Revoked and expired keys
+    are both dead: expiry is enforced here so every caller (auth,
+    quota, email gate) sees the same answer."""
+    now = time.time()
     return _rows("SELECT * FROM api_keys WHERE key_hash = ?"
-                 " AND revoked = 0",
+                 " AND revoked = 0"
+                 " AND (expires_ts IS NULL OR expires_ts > ?)",
                  "SELECT * FROM api_keys WHERE key_hash = %s"
-                 " AND revoked = 0",
-                 (key_hash,), fetch="one")
+                 " AND revoked = 0"
+                 " AND (expires_ts IS NULL OR expires_ts > %s)",
+                 (key_hash, now), fetch="one")
 
 
 def active_api_key(user_id):
@@ -849,6 +977,72 @@ def revoke_api_keys(user_id) -> None:
           (user_id,), fetch="none")
 
 
+# --- TOTP two-factor ---------------------------------------------------------
+# The secret must be recoverable to verify codes, so it is stored as-is;
+# recovery codes are stored only as SHA-256 hashes and burn on use.
+
+def set_totp_pending(user_id, secret) -> None:
+    _rows("UPDATE users SET totp_secret = ?, totp_enabled = 0,"
+          " totp_last_step = NULL WHERE id = ?",
+          "UPDATE users SET totp_secret = %s, totp_enabled = 0,"
+          " totp_last_step = NULL WHERE id = %s",
+          (secret, user_id), fetch="none")
+
+
+def enable_totp(user_id) -> None:
+    _rows("UPDATE users SET totp_enabled = 1 WHERE id = ?",
+          "UPDATE users SET totp_enabled = 1 WHERE id = %s",
+          (user_id,), fetch="none")
+
+
+def disable_totp(user_id) -> None:
+    _rows("UPDATE users SET totp_secret = NULL, totp_enabled = 0,"
+          " totp_last_step = NULL WHERE id = ?",
+          "UPDATE users SET totp_secret = NULL, totp_enabled = 0,"
+          " totp_last_step = NULL WHERE id = %s",
+          (user_id,), fetch="none")
+    _rows("DELETE FROM recovery_codes WHERE user_id = ?",
+          "DELETE FROM recovery_codes WHERE user_id = %s",
+          (user_id,), fetch="none")
+
+
+def record_totp_step(user_id, step) -> None:
+    _rows("UPDATE users SET totp_last_step = ? WHERE id = ?",
+          "UPDATE users SET totp_last_step = %s WHERE id = %s",
+          (step, user_id), fetch="none")
+
+
+def replace_recovery_codes(user_id, code_hashes) -> None:
+    _rows("DELETE FROM recovery_codes WHERE user_id = ?",
+          "DELETE FROM recovery_codes WHERE user_id = %s",
+          (user_id,), fetch="none")
+    for code_hash in code_hashes:
+        _rows("INSERT INTO recovery_codes (user_id, code_hash)"
+              " VALUES (?, ?)",
+              "INSERT INTO recovery_codes (user_id, code_hash)"
+              " VALUES (%s, %s)",
+              (user_id, code_hash), fetch="none")
+
+
+def claim_recovery_code(user_id, code_hash) -> bool:
+    """Burn one recovery code. True only the first time it is presented.
+    The select-then-update race needs two simultaneous logins with the
+    same code inside the login rate limit; accepted for now."""
+    row = _rows("SELECT id FROM recovery_codes WHERE user_id = ?"
+                " AND code_hash = ? AND used_ts IS NULL",
+                "SELECT id FROM recovery_codes WHERE user_id = %s"
+                " AND code_hash = %s AND used_ts IS NULL",
+                (user_id, code_hash), fetch="one")
+    if not row:
+        return False
+    _rows("UPDATE recovery_codes SET used_ts = ? WHERE id = ?"
+          " AND used_ts IS NULL",
+          "UPDATE recovery_codes SET used_ts = %s WHERE id = %s"
+          " AND used_ts IS NULL",
+          (time.time(), row["id"]), fetch="none")
+    return True
+
+
 def usage_series(client_id, since_ts) -> list:
     """Raw (ts, blocked) points for one client's traces at/after
     `since_ts`, oldest first. The gateway buckets them for the
@@ -862,6 +1056,17 @@ def usage_series(client_id, since_ts) -> list:
         (client_id, since_ts))
     return [{"ts": float(r["ts"]), "blocked": int(r["blocked"])}
             for r in rows]
+
+
+def month_trace_count(client_id, since_ts) -> int:
+    """Lean month-window count for quota/alert checks (indexed)."""
+    row = _rows(
+        "SELECT COUNT(*) AS n FROM traces"
+        " WHERE client_id = ? AND ts >= ?",
+        "SELECT COUNT(*) AS n FROM traces"
+        " WHERE client_id = %s AND ts >= %s",
+        (client_id, since_ts), fetch="one")
+    return int(row["n"]) if row else 0
 
 
 def usage_for_client(client_id, since_ts=None) -> dict:

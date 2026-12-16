@@ -53,6 +53,11 @@
                 <input id="l-password" name="password" type="password" autocomplete="current-password" required />
                 <p class="field-hint" style="text-align:right;margin:4px 0 0"><a href="/forgot-password">Forgot password?</a></p>
               </div>
+              <div id="totp-row" hidden>
+                <label for="l-totp">Two-factor code</label>
+                <input id="l-totp" name="totp_code" type="text" autocomplete="one-time-code" placeholder="6-digit code or recovery code" />
+                <p class="field-hint" style="margin:4px 0 0">From your authenticator app. Lost it? Use a recovery code.</p>
+              </div>
               <button class="button primary" type="submit" id="login-btn">Sign in</button>
             </form>
             <p class="form-note" style="text-align:center;margin-bottom:0">New to Verity? <a href="/signup">Create a free account</a></p>
@@ -136,14 +141,26 @@
         var btn = document.getElementById('login-btn');
         btn.disabled = true; btn.textContent = 'Signing in…';
         var email = form.elements.email.value;
+        var payload = { email: email, password: form.elements.password.value };
+        var totpRow = document.getElementById('totp-row');
+        if (!totpRow.hidden) payload.totp_code = form.elements.totp_code.value;
         try {
           var resp = await fetch('/v1/auth/login', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, password: form.elements.password.value })
+            body: JSON.stringify(payload)
           });
           if (resp.ok) { location.href = '/dashboard'; return; }
           var data = await resp.json().catch(function () { return {}; });
           var code = (data.detail || {}).error || '';
+          if (code === 'totp_required' || code === 'totp_invalid') {
+            totpRow.hidden = false;
+            document.getElementById('l-totp').focus();
+            alertBox.textContent = code === 'totp_required'
+              ? 'This account has two-factor authentication on. Enter the code to finish signing in.'
+              : 'That code did not match. Codes change every 30 seconds — try the current one, or a recovery code.';
+            alertBox.classList.add('show');
+            return;
+          }
           if (resp.status === 404 || code === 'account_not_found') {
             location.href = '/signup?email=' + encodeURIComponent(email) + '&notice=not_found';
             return;

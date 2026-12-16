@@ -19,11 +19,12 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI, Header, HTTPException, Query, Request, Response
+from fastapi import (BackgroundTasks, FastAPI, Header, HTTPException,
+                     Query, Request, Response)
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from . import config, mailer
+from . import config, mailer, totp
 from .action_check import check_actions, unknown_language_risky
 from .cleaner import sanitize
 from .egress import scan_output
@@ -39,16 +40,23 @@ from .policy import inspect_mcp_tool_arguments
 from .scoring import faithfulness_score
 from .session_risk import SessionRisk
 from .verdict import compute_verdict
-from .store import (DuplicateEmail, _db_text, active_api_key, claim_auth_token,
-                    create_session, create_user, delete_session,
-                    delete_user_sessions, find_api_key, get_auth_token,
+from .store import (DuplicateEmail, _db_text, active_api_key,
+                    claim_auth_token, claim_recovery_code, create_session,
+                    create_user, delete_session, delete_user_sessions,
+                    disable_totp, enable_totp, email_log_for, find_api_key,
+                    get_auth_token,
                     get_email_verified, get_marketing_state,
                     get_user_by_email, get_user_by_id,
                     get_user_by_session, get_user_by_unsubscribe_token,
                     init_db, issue_api_key, issue_auth_token,
-                    log_pilot_request, log_trace, recent_pilot_requests,
-                    recent_traces, revoke_api_keys, set_email_verified,
-                    set_marketing_opt_in, update_user_password,
+                    log_pilot_request, log_trace, month_trace_count,
+                    recent_pilot_requests,
+                    recent_traces, record_email_send, record_totp_step,
+                    replace_recovery_codes, reset_trace_background,
+                    revoke_api_keys, set_email_verified,
+                    set_marketing_opt_in, set_totp_pending,
+                    set_trace_background, set_trace_written_hook,
+                    update_user_password,
                     usage_for_client, usage_series)
 
 logger = logging.getLogger("verity.gateway")
@@ -210,6 +218,29 @@ async def _body_size_limit(request: Request, call_next):
         if len(await request.body()) > cap:
             return _too_large()
     return await call_next(request)
+
+
+@app.middleware("http")
+async def _trace_writes_in_background(request: Request, call_next):
+    """Trace writes run after the response, not before it.
+
+    log_trace() schedules onto this collector during the request; the
+    tasks attach to whatever response comes back, including the 400s
+    for blocked requests, so the audit trail keeps every decision
+    while the database stays off the reply's critical path.
+    """
+    tasks = BackgroundTasks()
+    token = set_trace_background(tasks)
+    try:
+        response = await call_next(request)
+    finally:
+        reset_trace_background(token)
+    if tasks.tasks:
+        if response.background is None:
+            response.background = tasks
+        else:
+            response.background.add_task(tasks)
+    return response
 
 
 class Message(BaseModel):
@@ -489,10 +520,12 @@ def _check_password(password: str, stored: str) -> bool:
 _DUMMY_PW_HASH = _hash_password("not-a-real-password")
 
 
-def _portal_key(user_id: int) -> str:
+def _portal_key(user_id: int, scopes: str = "chat,mcp",
+                expires_ts: float | None = None) -> str:
     plaintext = "vk-" + secrets.token_hex(24)
     digest = hashlib.sha256(plaintext.encode()).hexdigest()
-    issue_api_key(user_id, digest, plaintext[-4:])
+    issue_api_key(user_id, digest, plaintext[-4:], scopes=scopes,
+                  expires_ts=expires_ts)
     return plaintext
 
 
@@ -641,6 +674,52 @@ def _enforce_email_verified(authorization: str | None) -> None:
                               " this API key."})
 
 
+KEY_SCOPES = ("chat", "mcp")
+
+
+def _enforce_key_scope(authorization: str | None, required: str) -> None:
+    """A presented portal key may only use the surfaces in its scopes
+    (2026-12-16): 'chat' for chat completions, 'mcp' for the MCP tool
+    guard. Env/operator keys are exempt. No key presented is anonymous
+    demo traffic, which the open deployment already allows; presenting
+    a key means acting as that account, so its limits apply."""
+    if not authorization or not authorization.startswith("Bearer "):
+        return
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        return
+    if any(hmac.compare_digest(token, k) for k in config.CLIENT_KEYS):
+        return
+    row = find_api_key(hashlib.sha256(token.encode()).hexdigest())
+    if row is None:
+        return  # invalid/expired: _client_authorized already decided
+    scopes = {s.strip() for s in (row.get("scopes") or "").split(",")
+              if s.strip()}
+    if required not in scopes:
+        raise HTTPException(
+            status_code=403,
+            detail={"error": "insufficient_scope",
+                    "reason": "this API key does not include the"
+                              f" '{required}' scope",
+                    "scopes": sorted(scopes)})
+
+
+def _check_second_factor(user, code) -> bool:
+    """True when `code` satisfies the account's second factor: a fresh
+    TOTP code (replays rejected by step tracking) or an unused recovery
+    code (burned on use)."""
+    if not isinstance(code, str) or not code.strip():
+        return False
+    step = totp.verify(user.get("totp_secret") or "", code,
+                       last_step=user.get("totp_last_step"))
+    if step is not None:
+        record_totp_step(user["id"], step)
+        return True
+    normalized = code.strip().lower().replace("-", "").replace(" ", "")
+    digest = hashlib.sha256(normalized.encode()).hexdigest()
+    return claim_recovery_code(user["id"], digest)
+
+
 def _public_user(user) -> dict:
     return {"email": user["email"], "company": user["company"],
             "plan": user["plan"]}
@@ -723,6 +802,16 @@ async def auth_login(request: Request):
     if not ok:
         raise HTTPException(status_code=401,
                             detail={"error": "invalid_credentials"})
+    # Second factor (2026-12-16): checked only after the password, so
+    # the response never reveals 2FA status to a password guesser.
+    if user.get("totp_enabled"):
+        code = body.get("totp_code")
+        if not isinstance(code, str) or not code.strip():
+            raise HTTPException(status_code=401,
+                                detail={"error": "totp_required"})
+        if not _check_second_factor(user, code):
+            raise HTTPException(status_code=401,
+                                detail={"error": "totp_invalid"})
     return _start_session(request, {"user": _public_user(user)},
                           user["id"])
 
@@ -746,11 +835,15 @@ def me(request: Request):
                             detail={"error": "not_signed_in"})
     key = active_api_key(user["id"])
     payload = {"user": _public_user(user), "api_key_hint": None,
+               "api_key_scopes": [], "api_key_expires_ts": None,
                "usage": {"total": 0, "blocked": 0, "avg_latency_ms": 0,
                          "month_total": 0},
-               "quota": ({"limit_per_month": config.FREE_MONTHLY_QUOTA}
-                         if user["plan"] == "free" else None),
+               "quota": ({"limit_per_month":
+                          config.plan_monthly_limit(user["plan"])}
+                         if config.plan_monthly_limit(user["plan"])
+                         else None),
                "email_verified": get_email_verified(user["id"]),
+               "totp_enabled": bool(user.get("totp_enabled")),
                "email_verification_on": mailer.verification_required(),
                "marketing_opt_in": get_marketing_state(
                    user["id"])["opt_in"],
@@ -758,6 +851,9 @@ def me(request: Request):
     if key:
         client_id = f"user:{user['id']}"
         payload["api_key_hint"] = "vk-…" + key["key_hint"]
+        payload["api_key_scopes"] = [
+            s for s in (key.get("scopes") or "").split(",") if s]
+        payload["api_key_expires_ts"] = key.get("expires_ts")
         payload["usage"] = usage_for_client(
             client_id, since_ts=_month_start_ts())
         payload["traces"] = [
@@ -850,14 +946,121 @@ async def email_unsubscribe(request: Request):
 
 
 @app.post("/v1/keys/regenerate")
-def regenerate_key(request: Request):
+async def regenerate_key(request: Request):
     _require_same_origin(request)
     user = _session_user(request)
     if not user:
         raise HTTPException(status_code=401,
                             detail={"error": "not_signed_in"})
+    # Optional body: {"scopes": ["chat", "mcp"], "expires_in_days": 90}.
+    # No body keeps the historical default: full scopes, no expiry.
+    scopes = list(KEY_SCOPES)
+    expires_ts = None
+    raw = await request.body()
+    if raw.strip():
+        try:
+            body = json.loads(raw)
+        except Exception:
+            raise HTTPException(status_code=400,
+                                detail={"error": "invalid_json"})
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=400,
+                                detail={"error": "invalid_payload"})
+        if "scopes" in body:
+            wanted = body["scopes"]
+            if (not isinstance(wanted, list) or not wanted
+                    or any(s not in KEY_SCOPES for s in wanted)):
+                raise HTTPException(status_code=400, detail={
+                    "error": "validation_failed", "fields": ["scopes"]})
+            scopes = [s for s in KEY_SCOPES if s in wanted]
+        if body.get("expires_in_days") is not None:
+            days = body["expires_in_days"]
+            if (isinstance(days, bool) or not isinstance(days, int)
+                    or not 1 <= days <= 3650):
+                raise HTTPException(status_code=400, detail={
+                    "error": "validation_failed",
+                    "fields": ["expires_in_days"]})
+            expires_ts = time.time() + days * 86400
     revoke_api_keys(user["id"])
-    return {"api_key": _portal_key(user["id"])}
+    return {"api_key": _portal_key(user["id"], scopes=",".join(scopes),
+                                   expires_ts=expires_ts),
+            "scopes": scopes, "expires_ts": expires_ts}
+
+
+# --- TOTP two-factor (2026-12-16) -------------------------------------------
+# Enrollment is two steps: setup stores a pending secret, enable proves
+# the authenticator works and returns recovery codes exactly once.
+# Google sign-in does not challenge here; it relies on the Google
+# account's own security. Password login is the challenged path.
+
+@app.post("/v1/me/2fa/setup")
+def totp_setup(request: Request):
+    _require_same_origin(request)
+    user = _session_user(request)
+    if not user:
+        raise HTTPException(status_code=401,
+                            detail={"error": "not_signed_in"})
+    if user.get("totp_enabled"):
+        raise HTTPException(status_code=409,
+                            detail={"error": "totp_already_enabled"})
+    secret = totp.new_secret()
+    set_totp_pending(user["id"], secret)
+    return {"secret": secret,
+            "otpauth_uri": totp.otpauth_uri(secret, user["email"])}
+
+
+@app.post("/v1/me/2fa/enable")
+async def totp_enable(request: Request):
+    _require_same_origin(request)
+    user = _session_user(request)
+    if not user:
+        raise HTTPException(status_code=401,
+                            detail={"error": "not_signed_in"})
+    if user.get("totp_enabled"):
+        raise HTTPException(status_code=409,
+                            detail={"error": "totp_already_enabled"})
+    body = await _json_body(request)
+    step = totp.verify(user.get("totp_secret") or "",
+                       body.get("code") or "")
+    if step is None:
+        raise HTTPException(status_code=400,
+                            detail={"error": "totp_invalid"})
+    enable_totp(user["id"])
+    # The enrollment code counts as used: it cannot be replayed at the
+    # first login inside the same 30-second window.
+    record_totp_step(user["id"], step)
+    raw_codes = [secrets.token_hex(5) for _ in range(8)]
+    replace_recovery_codes(
+        user["id"],
+        [hashlib.sha256(c.encode()).hexdigest() for c in raw_codes])
+    return {"totp_enabled": True,
+            "recovery_codes": [f"{c[:5]}-{c[5:]}" for c in raw_codes]}
+
+
+@app.post("/v1/me/2fa/disable")
+async def totp_disable(request: Request):
+    _require_same_origin(request)
+    user = _session_user(request)
+    if not user:
+        raise HTTPException(status_code=401,
+                            detail={"error": "not_signed_in"})
+    if not user.get("totp_enabled"):
+        raise HTTPException(status_code=409,
+                            detail={"error": "totp_not_enabled"})
+    body = await _json_body(request)
+    # Password first, so a wrong password never burns a recovery code.
+    # Google accounts have no password; session + code is their proof.
+    if str(user["pw_hash"]).startswith("pbkdf2$"):
+        password = body.get("password")
+        if not isinstance(password, str) or not _check_password(
+                password, user["pw_hash"]):
+            raise HTTPException(status_code=401,
+                                detail={"error": "invalid_credentials"})
+    if not _check_second_factor(user, body.get("code") or ""):
+        raise HTTPException(status_code=401,
+                            detail={"error": "totp_invalid"})
+    disable_totp(user["id"])
+    return {"totp_enabled": False}
 
 
 def _month_start_ts() -> float:
@@ -888,6 +1091,94 @@ def _enforce_free_quota(authorization: str | None) -> None:
             "error": "quota_exceeded", "plan": "free",
             "limit_per_month": config.FREE_MONTHLY_QUOTA,
             "reason": "free plan monthly request limit reached"})
+
+
+# --- Usage alerts (2026-12-16) ------------------------------------------------
+# The adopted pricing requires 80% and 100% alerts before overage can
+# be sold. The check runs in the trace-write background task (hook
+# below), never on the reply path. One email per threshold per month,
+# recorded in email_log only after a provider accepts it; while no
+# sender is configured nothing is recorded, so alerts start flowing
+# the day email is wired instead of being silently marked sent.
+# Transactional account mail: marketing opt-in does not gate it.
+
+_alert_attempts: dict[tuple[int, str], float] = {}
+
+
+def _usage_alert_check(client_id: str) -> None:
+    if not client_id.startswith("user:"):
+        return
+    try:
+        user_id = int(client_id.split(":", 1)[1])
+    except ValueError:
+        return
+    user = get_user_by_id(user_id)
+    if not user:
+        return
+    limit = config.plan_monthly_limit(user["plan"])
+    if not limit:
+        return
+    month_total = month_trace_count(client_id,
+                                    since_ts=_month_start_ts())
+    if month_total < limit * 0.8:
+        return
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    sent_kinds = {row["kind"] for row in email_log_for(user["email"])}
+    for pct in (100, 80):
+        if month_total < limit * pct / 100:
+            continue
+        kind = f"usage_alert_{pct}_{month}"
+        if kind in sent_kinds:
+            return
+        last = _alert_attempts.get((user_id, kind), 0)
+        if time.time() - last < 3600:
+            return
+        _alert_attempts[(user_id, kind)] = time.time()
+        subject, text = _usage_alert_email(user, pct, month_total, limit)
+        if not mailer.send_email(user["email"], subject, text):
+            return
+        record_email_send(user_id, user["email"], kind, subject,
+                          time.time())
+        if pct == 100:
+            # Crossing straight past 80 (e.g. first check after this
+            # shipped): the 100% mail covers it, don't send both.
+            kind80 = f"usage_alert_80_{month}"
+            if kind80 not in sent_kinds:
+                record_email_send(user_id, user["email"], kind80,
+                                  subject, time.time())
+        return
+
+
+def _usage_alert_email(user, pct, month_total, limit):
+    plan = user["plan"].replace("_", " ").title()
+    subject = (f"Verity: {pct}% of your {plan} plan's monthly"
+               " requests used")
+    lines = [
+        f"Your Verity {plan} plan includes {limit:,} requests a month.",
+        f"You have used {month_total:,} so far this month"
+        f" ({pct}% reached).",
+        "",
+    ]
+    if user["plan"] == "free":
+        if pct >= 100:
+            lines.append(
+                "The free limit is reached: new requests get a 429"
+                " until the month resets. Your dashboard keeps"
+                " working and nothing is billed.")
+        else:
+            lines.append(
+                "At the limit, new requests get a 429 until the month"
+                " resets. Nothing is billed on the free plan.")
+    else:
+        lines.append(
+            "Your requests keep working. Reply to this email if you"
+            " want a higher limit or overage switched on for your"
+            " account.")
+    lines += ["", "Usage and traces: your Verity dashboard."]
+    return subject, "\n".join(lines)
+
+
+set_trace_written_hook(_usage_alert_check)
 
 
 # --- Email verification + password reset ---------------------------------
@@ -1151,6 +1442,7 @@ async def chat_completions(req: ChatRequest, request: Request,
                 "key:" + hashlib.sha256(_tok.encode()).hexdigest()[:16]):
             raise HTTPException(status_code=429,
                                 detail={"error": "rate_limited"})
+    _enforce_key_scope(authorization, "chat")
     _enforce_free_quota(authorization)
     _enforce_email_verified(authorization)
     # Pentest F-01 (2026-10-23): a lone Unicode surrogate in chat content
@@ -1605,6 +1897,7 @@ async def mcp_tool_guard(req: MCPGuardRequest, request: Request,
                 "key:" + hashlib.sha256(_tok.encode()).hexdigest()[:16]):
             raise HTTPException(status_code=429,
                                 detail={"error": "rate_limited"})
+    _enforce_key_scope(authorization, "mcp")
     _enforce_free_quota(authorization)
     cid = _client_id(authorization)
     # One decision id for the receipt AND the trace row, so the dashboard

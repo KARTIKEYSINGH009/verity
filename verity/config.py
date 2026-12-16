@@ -113,6 +113,18 @@ OAUTH_REDIRECT_BASE = os.getenv("VERITY_OAUTH_REDIRECT_BASE", "")
 # Free-plan monthly request quota for portal-issued keys, enforced by
 # the gateway (counted from the key's own traces). 0 disables it.
 FREE_MONTHLY_QUOTA = _int_env("VERITY_FREE_MONTHLY_QUOTA", 1000)
+# Monthly request limits per plan (adopted pricing, 2026-11-07). Free
+# is hard-enforced with 429; paid plans alert at 80% and 100% (the
+# alerts the pricing sheet requires before overage can be sold) but do
+# not stop traffic. Plans not listed (enterprise/custom) have no limit.
+PLAN_MONTHLY_LIMITS = {"starter": 10000, "growth": 25000,
+                       "managed_pro": 50000}
+
+
+def plan_monthly_limit(plan: str) -> int | None:
+    if plan == "free":
+        return FREE_MONTHLY_QUOTA or None
+    return PLAN_MONTHLY_LIMITS.get(plan)
 # Transactional email (verification + password reset). A sender is
 # configured when EITHER Resend (RESEND_API_KEY + EMAIL_FROM) or SMTP
 # (SMTP_HOST + SMTP_USER + SMTP_PASSWORD + EMAIL_FROM) is present.

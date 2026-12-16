@@ -93,7 +93,21 @@
 
             <div class="panel" id="keys">
               <b>API Keys</b>
-              <p style="margin-bottom:10px">Current key: <code id="key-hint">—</code></p>
+              <p style="margin-bottom:4px">Current key: <code id="key-hint">—</code></p>
+              <p id="key-meta" style="margin:0 0 12px;color:var(--muted);font-size:.92rem">—</p>
+              <p style="margin:0 0 8px;color:var(--muted);font-size:.92rem">New key can use:</p>
+              <p style="margin:0 0 12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+                <label><input type="checkbox" id="scope-chat" checked> Chat completions</label>
+                <label><input type="checkbox" id="scope-mcp" checked> MCP tool guard</label>
+                <label>Expires
+                  <select id="key-expiry">
+                    <option value="">Never</option>
+                    <option value="30">In 30 days</option>
+                    <option value="90">In 90 days</option>
+                    <option value="365">In 365 days</option>
+                  </select>
+                </label>
+              </p>
               <button class="button secondary" id="regen-btn" type="button">Regenerate key</button>
               <div class="key-reveal" id="key-reveal">
                 <strong>New key — shown only once. The old key has stopped working.</strong>
@@ -134,6 +148,35 @@
                 <input id="marketing-toggle" type="checkbox" style="margin-top:3px" />
                 <span>Email me product updates, upgrade offers, and reminders. Unsubscribe anytime — every email carries an unsubscribe link.</span>
               </label>
+              <div id="totp-block" style="margin-bottom:14px">
+                <p style="margin:0 0 8px"><b>Two-factor authentication</b> <span id="totp-status" style="color:var(--muted)">—</span></p>
+                <div id="totp-off">
+                  <p style="margin:0 0 10px;color:var(--muted);font-size:.95rem">Require a code from an authenticator app at sign-in, on top of your password.</p>
+                  <button class="button secondary" id="totp-setup-btn" type="button">Set up two-factor</button>
+                  <div id="totp-enroll" hidden>
+                    <p style="margin:12px 0 6px;color:var(--muted);font-size:.95rem">Add this key to your authenticator app (Google Authenticator, Authy, 1Password), then enter the 6-digit code it shows:</p>
+                    <code id="totp-secret" style="word-break:break-all"></code>
+                    <p style="margin:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                      <input id="totp-enable-code" type="text" autocomplete="one-time-code" placeholder="6-digit code" />
+                      <button class="button secondary" id="totp-enable-btn" type="button">Turn on</button>
+                    </p>
+                    <p id="totp-enroll-msg" style="margin:0;color:var(--muted);font-size:.92rem"></p>
+                  </div>
+                  <div id="totp-recovery" hidden>
+                    <p style="margin:12px 0 6px"><b>Recovery codes — shown once.</b> <span style="color:var(--muted)">Save them somewhere safe. Each works once if you lose your authenticator.</span></p>
+                    <pre class="code" id="totp-recovery-list"></pre>
+                  </div>
+                </div>
+                <div id="totp-on" hidden>
+                  <p style="margin:0 0 10px;color:var(--muted);font-size:.95rem">On. Sign-in asks for your password and a code.</p>
+                  <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                    <input id="totp-disable-password" type="password" autocomplete="current-password" placeholder="Password" />
+                    <input id="totp-disable-code" type="text" autocomplete="one-time-code" placeholder="Code or recovery code" />
+                    <button class="button secondary" id="totp-disable-btn" type="button">Turn off</button>
+                  </p>
+                  <p id="totp-disable-msg" style="margin:8px 0 0;color:var(--muted);font-size:.92rem"></p>
+                </div>
+              </div>
               <button class="button secondary" id="logout-btn" type="button">Sign out</button>
             </div>
           </div>
@@ -227,6 +270,12 @@
         document.getElementById('plan-name').textContent =
           me.user.plan.charAt(0).toUpperCase() + me.user.plan.slice(1);
         document.getElementById('key-hint').textContent = me.api_key_hint || '—';
+        document.getElementById('key-meta').textContent =
+          keyMetaText(me.api_key_scopes, me.api_key_expires_ts);
+        document.getElementById('scope-chat').checked =
+          (me.api_key_scopes || []).indexOf('chat') >= 0;
+        document.getElementById('scope-mcp').checked =
+          (me.api_key_scopes || []).indexOf('mcp') >= 0;
         if (me.email_verified === false) {
           var banner = document.getElementById('verify-banner');
           banner.hidden = false;
@@ -261,12 +310,16 @@
         document.getElementById('stat-month').textContent = me.usage.month_total;
         if (me.quota) {
           var limit = me.quota.limit_per_month;
-          document.getElementById('quota-line').textContent = 'of ' + limit.toLocaleString() + ' free / month';
+          var planName = me.user.plan.charAt(0).toUpperCase() + me.user.plan.slice(1).replace('_', ' ');
+          document.getElementById('quota-line').textContent = 'of ' + limit.toLocaleString() + ' / month';
           document.getElementById('quota-bar').style.width =
             Math.min(100, Math.round(me.usage.month_total / limit * 100)) + '%';
           document.getElementById('usage-copy').textContent =
-            'Free plan: ' + me.usage.month_total + ' of ' + limit.toLocaleString() +
-            ' requests used this month. At the limit the gateway answers 429 quota_exceeded until the month resets — your dashboard keeps working and nothing is billed.';
+            planName + ' plan: ' + me.usage.month_total + ' of ' + limit.toLocaleString() +
+            ' requests used this month. We email you at 80% and 100%.' +
+            (me.user.plan === 'free'
+              ? ' At the limit the gateway answers 429 quota_exceeded until the month resets — your dashboard keeps working and nothing is billed.'
+              : ' Your requests keep working past the limit; talk to us about a higher limit or overage.');
         } else {
           document.getElementById('quota-line').textContent = 'this month';
           document.getElementById('usage-copy').textContent =
@@ -275,6 +328,7 @@
         document.getElementById('snippet').textContent =
           'client = OpenAI(\n  base_url="' + location.origin + '/v1",\n  api_key="vk-…")  # your key';
         document.getElementById('marketing-toggle').checked = !!me.marketing_opt_in;
+        renderTotp(!!me.totp_enabled);
         document.getElementById('settings-copy').textContent =
           'Account: ' + me.user.email + (me.user.company ? ' · Company: ' + me.user.company : '') +
           ' · Plan: ' + me.user.plan + '. To change your email or delete your account and data, contact the founder via the pilot page — deletion is confirmed in writing.';
@@ -305,14 +359,40 @@
       }
       loadAccount();
 
+      function keyMetaText(scopes, expiresTs) {
+        var names = { chat: 'Chat completions', mcp: 'MCP tool guard' };
+        var parts = (scopes || []).map(function (s) { return names[s] || s; });
+        var text = 'Can use: ' + (parts.length ? parts.join(' + ') : 'nothing');
+        if (expiresTs) {
+          var when = new Date(expiresTs * 1000);
+          text += when.getTime() < Date.now()
+            ? ' · expired ' + when.toLocaleDateString() + ' — regenerate to restore access'
+            : ' · expires ' + when.toLocaleDateString();
+        } else {
+          text += ' · no expiry';
+        }
+        return text;
+      }
+
       document.getElementById('regen-btn').addEventListener('click', async function () {
+        var scopes = [];
+        if (document.getElementById('scope-chat').checked) scopes.push('chat');
+        if (document.getElementById('scope-mcp').checked) scopes.push('mcp');
+        if (!scopes.length) { alert('Pick at least one surface for the new key.'); return; }
         if (!confirm('Regenerate your API key? The current key stops working immediately.')) return;
-        var resp = await fetch('/v1/keys/regenerate', { method: 'POST' });
+        var expiry = document.getElementById('key-expiry').value;
+        var payload = { scopes: scopes };
+        if (expiry) payload.expires_in_days = Number(expiry);
+        var resp = await fetch('/v1/keys/regenerate', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
         if (!resp.ok) { location.href = '/login'; return; }
         var data = await resp.json();
         document.getElementById('new-key').textContent = data.api_key;
         document.getElementById('key-reveal').classList.add('show');
         document.getElementById('key-hint').textContent = 'vk-…' + data.api_key.slice(-4);
+        document.getElementById('key-meta').textContent = keyMetaText(data.scopes, data.expires_ts);
       });
 
       document.getElementById('marketing-toggle').addEventListener('change', async function (ev) {
@@ -321,6 +401,60 @@
           body: JSON.stringify({ marketing_opt_in: ev.target.checked })
         });
         if (!resp.ok) { ev.target.checked = !ev.target.checked; }
+      });
+
+      function renderTotp(enabled) {
+        document.getElementById('totp-status').textContent = enabled ? '· on' : '· off';
+        document.getElementById('totp-off').hidden = enabled;
+        document.getElementById('totp-on').hidden = !enabled;
+      }
+
+      document.getElementById('totp-setup-btn').addEventListener('click', async function () {
+        var resp = await fetch('/v1/me/2fa/setup', { method: 'POST' });
+        if (!resp.ok) { location.href = '/login'; return; }
+        var data = await resp.json();
+        document.getElementById('totp-secret').textContent = data.secret;
+        document.getElementById('totp-enroll').hidden = false;
+        document.getElementById('totp-enable-code').focus();
+      });
+
+      document.getElementById('totp-enable-btn').addEventListener('click', async function () {
+        var msg = document.getElementById('totp-enroll-msg');
+        var resp = await fetch('/v1/me/2fa/enable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: document.getElementById('totp-enable-code').value })
+        });
+        var data = await resp.json().catch(function () { return {}; });
+        if (!resp.ok) {
+          msg.textContent = 'That code did not match. Check the key in your app and try the current code.';
+          return;
+        }
+        document.getElementById('totp-recovery-list').textContent =
+          data.recovery_codes.join('\n');
+        document.getElementById('totp-recovery').hidden = false;
+        document.getElementById('totp-enroll').hidden = true;
+        document.getElementById('totp-setup-btn').hidden = true;
+        document.getElementById('totp-status').textContent = '· on';
+      });
+
+      document.getElementById('totp-disable-btn').addEventListener('click', async function () {
+        var msg = document.getElementById('totp-disable-msg');
+        var resp = await fetch('/v1/me/2fa/disable', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            password: document.getElementById('totp-disable-password').value,
+            code: document.getElementById('totp-disable-code').value
+          })
+        });
+        var data = await resp.json().catch(function () { return {}; });
+        if (!resp.ok) {
+          var code = (data.detail || {}).error || '';
+          msg.textContent = code === 'invalid_credentials'
+            ? 'That password does not match this account.'
+            : 'That code did not match. Try the current code, or a recovery code.';
+          return;
+        }
+        renderTotp(false);
       });
 
       document.getElementById('logout-btn').addEventListener('click', async function () {
