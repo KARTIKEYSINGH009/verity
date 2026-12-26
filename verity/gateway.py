@@ -22,7 +22,7 @@ import httpx
 from fastapi import (BackgroundTasks, FastAPI, Header, HTTPException,
                      Query, Request, Response)
 from fastapi.responses import HTMLResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import config, mailer, totp
 from .action_check import check_actions, unknown_language_risky
@@ -246,6 +246,19 @@ async def _trace_writes_in_background(request: Request, call_next):
 class Message(BaseModel):
     role: str
     content: str
+
+    @field_validator("content", mode="before")
+    @classmethod
+    def _content_must_be_a_string(cls, v):
+        # Issue #22: a non-string prompt (int, list of parts, object)
+        # must be a 400 in the house style, not a bare 422 from the
+        # schema — clients of an OpenAI-compatible endpoint can send
+        # structured content parts and deserve the structured error.
+        if not isinstance(v, str):
+            raise HTTPException(status_code=400, detail={
+                "error": "validation_failed",
+                "fields": ["messages.content"]})
+        return v
 
 
 class ChatRequest(BaseModel):

@@ -70,3 +70,15 @@ def test_empty_messages_get_422():
         r = c.post("/v1/chat/completions",
                    json={"model": "gpt-4o-mini", "messages": []})
     assert r.status_code == 422
+
+
+def test_non_string_message_content_gets_400():
+    """Issue #22: a non-string prompt is a structured 400, not a 422."""
+    for bad in (123, None, ["hello"], {"text": "hi"}):
+        with TestClient(app) as c:
+            r = c.post("/v1/chat/completions", json={
+                "model": "gpt-4o-mini",
+                "messages": [{"role": "user", "content": bad}]})
+        assert r.status_code == 400, bad
+        assert r.json()["detail"]["error"] == "validation_failed"
+        assert r.json()["detail"]["fields"] == ["messages.content"]
