@@ -180,8 +180,7 @@ uvicorn verity.gateway:app --port 8000
 Point your OpenAI client at `http://localhost:8000/v1` instead of
 `https://api.openai.com/v1` — that's the whole integration.
 
-Tests: `pytest` (274 passing, including red-team suites covering all abuse families, verified on main 2026-11-07)
-
+Tests: `pytest` (357 passing, including red-team suites covering all abuse families, verified locally on 2027-01-01)
 ## Configuration
 
 All via environment variables:
