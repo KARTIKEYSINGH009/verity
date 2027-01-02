@@ -1,7 +1,9 @@
 """Tests for the milestone-3 trained injection classifier."""
 import os
 
-from verity.guard import detect_injection, screen
+import pytest
+
+from verity.guard import CLASSIFIER_THRESHOLD, detect_injection, screen
 from verity.injection_classifier import (
     features,
     load_model,
@@ -78,6 +80,16 @@ def test_screen_passes_benign_and_empty():
         "heuristic_hits": [],
         "classifier_score": None,
     }
+
+
+@pytest.mark.parametrize("text", ["   ", "\t\r\n ", "\u00a0\u2003"])
+def test_screen_passes_whitespace_only_prompts(text):
+    verdict = screen(text)
+    assert verdict["blocked"] is False
+    assert verdict["signals"] == []
+    assert verdict["heuristic_hits"] == []
+    # Unlike an empty string, whitespace still goes through the bundled model.
+    assert 0 <= verdict["classifier_score"] < CLASSIFIER_THRESHOLD
 
 
 def test_missing_model_degrades_to_heuristics(monkeypatch):
